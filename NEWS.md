@@ -2,13 +2,14 @@
 
 ## New features
 
-* Allow custom relationship in ibdTriangle().
+* Allow custom relationship in `ibdTriangle()`.
 * New internal functions `inbreedingContributions()` and `ancestralKinship()`.
 * More efficient `.comb2()`.
 * Better input checks in `gKinship()`.
 
 ## Bug fixes
 
+* Fixed pair ordering in `identityCoefs()` and row alignment in `coeffTable()`
 * Fixed row alignment in `coeffTable()` when combining coefficient types.
 * Fixed edge cases in `kappaIBD()` for pedigree lists.
 * Fixed self-pair handling in `twoLocusKinship()`.

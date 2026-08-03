@@ -20,5 +20,5 @@ test_that("twoLocusKinship selects correct pairs", {
   self = res$id1 == res$id2
   expect_equal(res$id1[self], as.character(ids))
 
-  expect_equal(res$phi2, rep(c(49/512, 5/16), c(6,3)))
+  expect_equal(res$phi2, rep(c(49/512, 5/16), each = 3))
 })
