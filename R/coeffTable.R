@@ -108,12 +108,19 @@ coeffTable = function(x, ids = labels(x), coeff = c("f", "phi", "deg", "kappa", 
   }
 
   # Initialise output data frame
-  idmat = .idPairs(ids, self = self, as = "character", returnList = FALSE)
-  res = data.frame(id1 = idmat[,1], id2 = idmat[,2])
+  ids_int = internalID(x, ids)
+  names(ids_int) = as.character(ids)
 
-  # Key for merging results: unique pair identifier
-  pairKey = function(d)
-    paste(pmin(d$id1, d$id2), pmax(d$id1, d$id2), sep = "::")
+  idmat = .idPairs(ids, self = self, as = "character", returnList = FALSE)
+  res = list2DF(list(id1 = idmat[, 1], id2 = idmat[, 2]))
+
+  # Unordered pair key; identityCoefs() handles pair orientation
+  pairKey = function(d) {
+    i1 = ids_int[as.character(d$id1)]
+    i2 = ids_int[as.character(d$id2)]
+    pmin(i1, i2) + pedsize(x) * pmax(i1, i2)
+  }
+
   resKey = pairKey(res)
 
   if("f" %in% coeff) {

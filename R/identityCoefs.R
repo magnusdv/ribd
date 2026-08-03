@@ -74,7 +74,7 @@
 #' condensed ones. \[`method = "merlin"`\]
 #'
 #' @param x A pedigree in the form of a [`pedtools::ped`] object.
-#' @param ids A vector of two ID labels.
+#' @param ids A vector of ID labels. Pair order follows the supplied order.
 #' @param detailed A logical. If FALSE (default), the 9 condensed coefficients
 #'   are computed; otherwise the 15 detailed identity coefficients.
 #' @param Xchrom A logical, by default FALSE.
@@ -148,6 +148,14 @@ identityCoefs = function(x, ids = labels(x), detailed = FALSE, Xchrom = FALSE, s
                     method = c("auto", "K", "WL", "LS", "GC", "idcoefs", "identity", "merlin"),
                     verbose = FALSE, ...) {
 
+  # Requested public order; algorithms may use a different internal order
+  ids = as.character(ids)
+  idsUnique = unique.default(ids)
+  if(length(ids) == 2 && ids[1] == ids[2])
+    wanted = matrix(ids, nrow = 1)
+  else
+    wanted = .idPairs(idsUnique, self = self, as = "character", returnList = FALSE)
+
   method = match.arg(method)
   if(method == "auto") {
     method = chooseIdentityMethod(x, ids = ids, detailed = detailed, Xchrom = Xchrom)
@@ -195,6 +203,32 @@ identityCoefs = function(x, ids = labels(x), detailed = FALSE, Xchrom = FALSE, s
       identity_merlin(x, ids, detailed = detailed, self = self, verbose = verbose, ...)
     },
   )
+
+  # Match unordered pairs, then restore the requested order and orientation
+  pairKey = function(d) {
+    i1 = match(d[, 1], idsUnique)
+    i2 = match(d[, 2], idsUnique)
+    pmin(i1, i2) + length(idsUnique) * pmax(i1, i2)
+  }
+
+  idx = match(pairKey(wanted), pairKey(res))
+  reversed = wanted[, 1] != res$id1[idx]
+  res = res[idx, , drop = FALSE]
+
+  # Swapping individuals permutes these Jacquard states
+  if(any(reversed)) {
+    perm = if(detailed)
+      c(1, 4, 5, 2, 3, 6, 8, 7, 9:12, 14, 13, 15)
+    else
+      c(1, 2, 5, 6, 3, 4, 7:9)
+
+    coefCols = 3:ncol(res)
+    res[reversed, coefCols] = res[reversed, coefCols[perm], drop = FALSE]
+  }
+
+  res$id1 = wanted[, 1]
+  res$id2 = wanted[, 2]
+  row.names(res) = NULL
 
   # For single pair: By default simplify to unnamed vector
   if(nrow(res) == 1 && simplify)

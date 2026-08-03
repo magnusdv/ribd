@@ -73,7 +73,13 @@ test_that("PO with inbred parent, with and without full pedigree", {
   expect_equal(ident(x2, c(1,3), skip = "LS"), ans)
 })
 
+test_that("identityCoefs respects pair orientation", {
+  x = selfingPed(1)
+  expected = numeric(15)
+  expected[c(2, 3, 9, 12)] = 0.25
 
+  expect_equal(identityCoefs(x, 2:1, detailed = TRUE), expected)
+})
 
 # X chromosomal -----------------------------------------------------------
 
