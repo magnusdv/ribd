@@ -142,7 +142,7 @@ twoLocusKinship = function(x, ids, rho, recombinants = NULL, verbose = FALSE, de
   # If length(ids) > 2: Do all unordered pairs; return data.frame
 
   pairs = combn(ids_int, 2, simplify = FALSE)
-  pairs = c(pairs, lapply(seq_along(ids_int), function(i) c(i,i)))
+  pairs = c(pairs, c(pairs, lapply(ids_int, function(i) c(i,i))))
 
   coefs = lapply(rho, function(r) {
     mem = as.environment(memTemplate)
