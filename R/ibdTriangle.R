@@ -109,7 +109,8 @@ ibdTriangle = function(relationships = c("UN", "PO", "MZ", "S", "H,U,G", "FC"),
   }
   if(plotType == "plotly") {
     return(ibdTrianglePlotly(relationships = relationships, cexPoint = cexPoint,
-                         cexText = cexText, cexAxis = cexAxis, shading = col2hex(shading),
+                         cexText = cexText, cexAxis = cexAxis,
+                         shading = if(is.null(shading)) "rgba(0,0,0,0)" else col2hex(shading),
                          xlab = xlab, ylab = ylab, ...))
   }
 
@@ -137,7 +138,7 @@ ibdTriangle = function(relationships = c("UN", "PO", "MZ", "S", "H,U,G", "FC"),
   # kinship lines
   for (phi in kinshipLines) {
     if (phi < 0 || phi > 0.5)
-      stop2("kinship coefficient not in intervall [0, 0.5]", phi)
+      stop2("kinship coefficient not in interval [0, 0.5]", phi)
 
     if(shortLines) {
       if(phi > 1/4)
@@ -210,7 +211,7 @@ ibdTriangleGG = function(relationships = c("UN", "PO", "MZ", "S", "H,U,G", "FC")
 
   # Main triangle
   p = ggplot2::ggplot(rels, ggplot2::aes(kappa0, kappa2)) +
-    ggplot2::geom_polygon(data = imp, fill = shading, color = "black", linetype = 3) +
+    ggplot2::geom_polygon(data = imp, fill = shading %||% NA, color = "black", linetype = 3) +
     ggplot2::geom_polygon(data = data.frame(kappa0 = c(0, 1, 0), kappa2 = c(0, 0, 1)),
                           fill = NA, color = "black") +
     ggplot2::geom_point(size = 2.5 * cexPoint, shape = pch) +
@@ -236,6 +237,7 @@ ibdTrianglePlotly = function(relationships = c("UN", "PO", "MZ", "S", "H,U,G", "
     stop2("Package `plotly` must be installed for this to work")
 
   # Fixed relationships coordinates
+  customRels = is.data.frame(relationships)
   rels = parseRels(relationships)
 
   # Adjust label positions
@@ -244,7 +246,11 @@ ibdTrianglePlotly = function(relationships = c("UN", "PO", "MZ", "S", "H,U,G", "
                 G = "bottom center", `H,U,G` = "bottom center", FC = "bottom center",
                 SC = "bottom center", DFC = "top right", Q = "middle right")
 
-  rels$pos = plotlyPos[rels$label]
+  if(customRels)
+    rels$pos = c("bottom center", "middle left", "top center", "middle right")[rels$pos]
+  else
+    rels$pos = unname(plotlyPos[rels$label])
+
   rels$x = rels$kappa0 + ifelse(rels$pos == "middle right", 1/50, 0)
   rels$y = rels$kappa2 - ifelse(startsWith(rels$pos, "bottom"), 1/50, 0)
 
@@ -258,9 +264,9 @@ ibdTrianglePlotly = function(relationships = c("UN", "PO", "MZ", "S", "H,U,G", "
   ylab = .fixPlotlyText(ylab)
 
   # Margins
-  mar = as.list(marginPlotly %||% rep(20, 4)) |> `names<-`(c("b", "l", "t", "r"))
+  mar = as.list(marginPlotly %||% c(45, 45, 20, 20)) |> `names<-`(c("b", "l", "t", "r"))
   xrange = range(c(-0.01, 1.01, rels$x))
-  yrange = range(c(-0.01, 1.01, if(xlab != "") -0.1, rels$y))
+  yrange = range(c(-0.01, 1.01, rels$y))
 
   # Plot: static part
   p = plotly::plot_ly() |>
@@ -273,17 +279,24 @@ ibdTrianglePlotly = function(relationships = c("UN", "PO", "MZ", "S", "H,U,G", "
       margin = mar,
       xaxis = list(range = xrange, visible = TRUE, showticklabels = FALSE,
                    zeroline = FALSE, showgrid = FALSE, showline = FALSE,
-                   title = list(text = xlab, standoff = 0),
-                   scaleanchor = "y", scaleratio = 1),
+                   scaleanchor = "y", scaleratio = 1, title = ""),
       yaxis = list(range = yrange, visible = TRUE, showticklabels = FALSE,
                    zeroline = FALSE, showgrid = FALSE, showline = FALSE,
-                   constrain = "domain",
-                   title = list(text = ylab, standoff = 0))) |>
+                   title = "", constrain = "domain"),
+      annotations = list(
+        list(x = 0.5, y = 0, xref = "x", yref = "y", text = xlab,
+             showarrow = FALSE, yshift = -40,
+             font = list(size = 15 * cexAxis)),
+        list(x = 0, y = 0.5, xref = "x", yref = "y", text = ylab,
+             showarrow = FALSE, xshift = -32, textangle = -90,
+             font = list(size = 15 * cexAxis))
+      )
+    ) |>
     plotly::add_segments(x = c(0, 0, 0), y = c(0, 0, 1), xend = c(1, 0, 1),
                          yend = c(0, 1, 0), hoverinfo = 'skip',
                          line = list(color = "black", width = 1),
                          showlegend = FALSE) |>
-    plotly::add_polygons(x = xIlleg, y = yIlleg, fillcolor = col2hex(shading),
+    plotly::add_polygons(x = xIlleg, y = yIlleg, fillcolor = shading,
                          line = list(color = "black", width = 0.5, dash = "dot"),
                          hoverinfo = 'skip', showlegend = FALSE) |>
     plotly::add_markers(data = rels, x = ~kappa0, y = ~kappa2, hoverinfo = 'skip',
@@ -501,8 +514,10 @@ showInTriangle = function(kappa, plotType = c("base", "ggplot2", "plotly"),
 
   if(is.character(labels))
     df$.labs = labels
-  else
+  else {
     labels = FALSE
+    df$.labs = ""
+  }
 
 
   # Base plot----------------------------------------------------------------
@@ -577,7 +592,7 @@ showInTriangle = function(kappa, plotType = c("base", "ggplot2", "plotly"),
     df$idx = seq_len(nrow(df))
 
     # Exact kappas (for labels)
-    if(!isFALSE(labels))
+    if(!isFALSE(labels) && all(c(".id1", ".id2") %in% names(df)))
       df$.labs = paste0("ID1: ", df$.id1, "<br>", "ID2: ", df$.id2)
 
     # Add interactive points
@@ -586,7 +601,7 @@ showInTriangle = function(kappa, plotType = c("base", "ggplot2", "plotly"),
                           marker = list(symbol = ~pch, color = ~col, size = ~10*cex,
                                         line = list(color = 1, width = 1)),
                           text= ~ .labs,
-                          hoverinfo = "text",
+                          hoverinfo = if(isFALSE(labels)) "skip" else "text",
                           cliponaxis = FALSE,
                           showlegend = FALSE)
     p
