@@ -73,6 +73,24 @@ test_that("two-loc-identity agrees with theory in full sib mating", {
   expect_equal(rowSums(J2), J, check.attributes = F)
   expect_equal(colSums(J2), J, check.attributes = F)
 
-  # Theory
-  # TODO
+  # TODO: Theory
+})
+
+test_that("twoLocusIdentity handles unrelated inbred individuals", {
+  x = ped(
+    id = 1:5,
+    fid = c(0, 1, 0, 3, 2),
+    mid = c(0, 1, 0, 3, 4),
+    sex = c(0, 1, 0, 2, 1)
+  )
+  ids = c(2,4)
+
+  expect_equal(unname(inbreeding(x, ids)), c(0.5, 0.5))
+  expect_equal(kinship(x, ids), 0)
+
+  j2 = twoLocusIdentity(x, ids, rho = 0.25)
+  expected = c(0, 0.25, 0, 0.25, 0, 0.25, 0, 0, 0.25)
+
+  expect_equal(rowSums(j2), expected, check.attributes = F)
+  expect_equal(colSums(j2), expected, check.attributes = F)
 })

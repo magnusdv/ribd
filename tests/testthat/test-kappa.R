@@ -44,3 +44,16 @@ test_that("kappaIBD simplifies output when input is a single pair", {
   expect_length(kappaIBD(y, 3:4), 3)
   expect_length(kappaIBD(y, 2:4), 5)
 })
+
+test_that("kappaIBD handles an excluded cross-component pair", {
+  x = list(nuclearPed(1), singleton(4))
+
+  expect_identical(
+    kappaIBD(x, 3:4, acrossComps = FALSE),
+    numeric()
+  )
+
+  res = kappaIBD(x, 3:4, acrossComps = FALSE, simplify = FALSE)
+  expect_s3_class(res, "data.frame")
+  expect_equal(nrow(res), 0)
+})

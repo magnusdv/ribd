@@ -11,3 +11,14 @@ test_that("two-loc kinship is correct in inbred example", {
   phi11 = twoLocusKinship(x, ids = c(1,4), rho = 0.25)
   expect_identical(round(phi11, 5), 0.19238)
 })
+
+test_that("twoLocusKinship selects correct pairs", {
+  x = nuclearPed(3)
+  ids = 3:5
+  res = twoLocusKinship(x, ids, rho = 0.25)
+
+  self = res$id1 == res$id2
+  expect_equal(res$id1[self], as.character(ids))
+
+  expect_equal(res$phi2, rep(c(49/512, 5/16), c(6,3)))
+})
