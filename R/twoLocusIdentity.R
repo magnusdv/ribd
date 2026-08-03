@@ -87,18 +87,11 @@ twoLocusIdentity = function(x, ids, rho, coefs = NULL, detailed = FALSE, verbose
   a = idsi[1]
   b = idsi[2]
 
-  # If unrelated, return early
-  if(mem$k1[a, b] == 0) {
-    RES = matrix(0, ncol = 9, nrow = 9, dimnames = list(paste0("D", 1:9), paste0("D", 1:9)))
-    # if(mem$isCompletelyInbred[a] && mem$isCompletelyInbred[b])
-    #   RES[2,2] = 1
-    # else if(mem$isCompletelyInbred[a])
-    #   RES[4,4] = 1
-    # else if(mem$isCompletelyInbred[b])
-    #   RES[6,6] = 1
-    # else
-      RES[9,9] = 1
-
+  # If unrelated and outbred, return early
+  if(mem$k1[a, b] == 0 && mem$k1[a, a] == 0.5 && mem$k1[b, b] == 0.5) {
+    RES = matrix(0, ncol = 9, nrow = 9,
+                 dimnames = list(paste0("D", 1:9), paste0("D", 1:9)))
+    RES[9,9] = 1
     return(RES)
   }
 
