@@ -14,7 +14,7 @@
 
 # ribd 1.7.0
 
-Th main focus of this version is an overhaul of the IBD triangle plots, and implementing such plots also in `ggplot2` and `plotly`.
+The main focus of this version is an overhaul of the IBD triangle plots, and implementing such plots also in `ggplot2` and `plotly`.
 
 ## New features
 

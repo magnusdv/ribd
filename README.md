@@ -105,7 +105,7 @@ For a child of related parents, its inbreeding coefficient is defined as
 the probability of autozygosity (i.e., homologous alleles being IBD) in
 a random autosomal locus.
 
-<img src="man/figures/README-cousins-1.png" width="40%" style="display: block; margin: auto;" />
+<img src="man/figures/README-cousins-1.png" alt="" width="40%" style="display: block; margin: auto;" />
 
 For example, the child of first cousins shown above has inbreeding
 coefficient 1/16. We can compute this with **ribd** as follows:
@@ -141,7 +141,7 @@ full siblings, this works out to be 1/4, 1/2 and 1/4, respectively.
 
 Since the three kappa’s always sum to 1, any two of them are sufficient,
 forming the coordinates of a point in the plane. This gives rise to the
-*IBD triangle*, which is a useful tools for visualising (noninbred)
+*IBD triangle*, which is a useful tool for visualising (noninbred)
 relationships. The implementation in **ribd** uses `kappa0` on the first
 axis and `kappa2` on the second. In the example below, we place all
 pairs of pedigree members in the triangle.
@@ -160,7 +160,7 @@ k = kappaIBD(y)
 showInTriangle(k, labels = T, pos = c(3,2,3,4,4,3))
 ```
 
-<img src="man/figures/README-triangle-S-1.png" width="90%" style="display: block; margin: auto;" />
+<img src="man/figures/README-triangle-S-1.png" alt="" width="90%" style="display: block; margin: auto;" />
 
 (If you have `ggplot2` and `ggrepel` installed, try
 `showInTriangle(k, plotType = "gg")` for automatic separation of the
@@ -186,7 +186,7 @@ kap = kappaIBD(z, ids = 7:8)
 showInTriangle(kap)
 ```
 
-<img src="man/figures/README-halfsibstack-1.png" width="90%" style="display: block; margin: auto;" />
+<img src="man/figures/README-halfsibstack-1.png" alt="" width="90%" style="display: block; margin: auto;" />
 
 ## The pairwise condensed identity states
 
@@ -197,7 +197,7 @@ represented as dots, with a connecting line segment indicating IBD. The
 states are shown in the ordering used by Jacquard and most subsequent
 authors.
 
-<img src="man/figures/jacquardStates.png" width="100%" style="display: block; margin: auto;" />
+<img src="man/figures/jacquardStates.png" alt="" width="100%" style="display: block; margin: auto;" />
 
 #### Example: Full sib mating
 
@@ -209,7 +209,7 @@ x = fullSibMating(1)
 plot(x, hatched = 5:6)
 ```
 
-<img src="man/figures/README-sibs-1.png" width="30%" style="display: block; margin: auto;" />
+<img src="man/figures/README-sibs-1.png" alt="" width="30%" style="display: block; margin: auto;" />
 
 The function `identityCoefs()` by default returns the nine coefficients
 in the order given above.
@@ -251,7 +251,7 @@ explanation, which we give here.
 As in the autosomal case, the identity coefficients on X are the
 expected proportions of the possible IBD states involving the alleles at
 a random locus (on X). The challenge is that the set of states depends
-on the individual’s sex: F/F, F/M, M/F or M/M (were F = female and M =
+on the individual’s sex: F/F, F/M, M/F or M/M (where F = female and M =
 male). The easiest case is F/F: When both are female, the states are
 just as in the autosomal case.
 
@@ -268,7 +268,7 @@ For simplicity the output always contains 9 coefficients, but with NA’s
 in the positions of undefined states (depending on the sex combination).
 Hopefully this should all be clear from the following table:
 
-<img src="man/figures/jacquardStatesX.png" width="100%" style="display: block; margin: auto;" />
+<img src="man/figures/jacquardStatesX.png" alt="" width="100%" style="display: block; margin: auto;" />
 
 ## Pedigrees with inbred founders
 
@@ -300,7 +300,7 @@ plot(z, hatched = 7:8, labs = 7:8)
 showInTriangle(kappaIBD(z, 7:8))
 ```
 
-<img src="man/figures/README-coef-construct-1.png" width="95%" style="display: block; margin: auto;" />
+<img src="man/figures/README-coef-construct-1.png" alt="" width="95%" style="display: block; margin: auto;" />
 
 If you wonder how the weird-looking inbreeding coefficients above were
 chosen, you can check out my paper [Relatedness coefficients in

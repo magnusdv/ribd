@@ -77,9 +77,9 @@ plot only.)}
 \code{NULL} if \code{plotType = 'base'}; otherwise the plot object.
 }
 \description{
-A relationship triangle used to used to visualize the kappa coefficients of
-between non-inbred individuals. Various annotations are available, including
-points marking the most common relationships, contour lines for the kinship
+A relationship triangle for visualising the kappa coefficients between
+non-inbred individuals. Various annotations are available, including points
+marking the most common relationships, contour lines for the kinship
 coefficients, and shading of the unattainable region. The companion function
 \code{\link[=showInTriangle]{showInTriangle()}} (which plots user-specified points onto the triangle) is
 probably the most useful for end users.
@@ -100,7 +100,7 @@ triangle).
 
 As shown by Thompson (1976), points in the subset of the triangle defined by
 \eqn{4\kappa_0\kappa_2 > \kappa_1^2}{4*\kappa0*\kappa2 > \kappa1^2} are
-unattainable for pairwise relationships. By default this region in shaded in
+unattainable for pairwise relationships. By default this region is shaded in
 a light grey colour, but this can be modified with the \code{shading} argument.
 
 The IBD coefficients are linearly related to the kinship coefficient

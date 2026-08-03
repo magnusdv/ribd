@@ -179,7 +179,7 @@ ibdDraw = function(x, alleles, symbol = c("point", "text"), pos = 1, cols = NULL
     addSpace[2] = max(0, alleleH/2 - (1-sep)*boxapprox/2)
 
   rightid = align$plotord[align$xall == align$xrange[2]]
-  print(pos[rightid])
+
   if(any(pos[rightid] == 4))
     addSpace[4] = boxapprox*(dist+sep) + alleleH/2
   else if(any(pos[rightid] %in% c(1,3)))

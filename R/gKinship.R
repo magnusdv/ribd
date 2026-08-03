@@ -134,7 +134,6 @@
 #' includes an X-chromosomal version, and allows inbred founders.
 #'
 #' * `WL`: Weeks & Lange's algorithm for random, distinct patterns of any size.
-#' \[TODO: Include the extension to X by Weeks et al. (1995).\]
 #'
 #' * `LS`: Lange & Sinsheimer's algorithm for partially deterministic, distinct
 #' patterns of any size. Does not support X, nor patterns involving inbred

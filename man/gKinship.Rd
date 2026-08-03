@@ -176,7 +176,6 @@ considered by Karigl are currently supported, namely single groups up to
 length 4, and two groups of length two. The implementation in \strong{ribd}
 includes an X-chromosomal version, and allows inbred founders.
 \item \code{WL}: Weeks & Lange's algorithm for random, distinct patterns of any size.
-[TODO: Include the extension to X by Weeks et al. (1995).]
 \item \code{LS}: Lange & Sinsheimer's algorithm for partially deterministic, distinct
 patterns of any size. Does not support X, nor patterns involving inbred
 founders.

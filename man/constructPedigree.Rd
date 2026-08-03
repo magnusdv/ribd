@@ -50,5 +50,5 @@ plot(z)
 \references{
 M. D. Vigeland (2020). \emph{Relatedness coefficients in pedigrees
 with inbred founders}. Journal of mathematical biology.
-\doi{https://doi.org/10.1007/s00285-020-01505-x}
+\doi{10.1007/s00285-020-01505-x}
 }

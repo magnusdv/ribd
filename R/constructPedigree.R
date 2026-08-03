@@ -16,7 +16,7 @@
 #'
 #' @references M. D. Vigeland (2020). _Relatedness coefficients in pedigrees
 #'   with inbred founders_. Journal of mathematical biology.
-#'   \doi{https://doi.org/10.1007/s00285-020-01505-x}
+#'   \doi{10.1007/s00285-020-01505-x}
 #'
 #' @examples
 #'
