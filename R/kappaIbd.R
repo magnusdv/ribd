@@ -109,17 +109,31 @@ kappaIBD = function(x, ids = labels(x), inbredAction = 1, simplify = TRUE,
     # Within-component coefficients
     kapComp = lapply(which(lengths(idsComp) > 1), function(i)
       kappaIBD(x[[i]], idsComp[[i]], inbredAction = inbredAction, simplify = FALSE, Xchrom = Xchrom))
-    res = do.call(rbind, kapComp)
 
     # Between-components
     if(acrossComps) {
-      for(i in seq_len(nPed - 1)) for(j in seq(i+1, nPed)) for(a in idsComp[[i]])
-        res = rbind(res, data.frame(id1 = a, id2 = idsComp[[j]], kappa0 = 1, kappa1 = 0, kappa2 = 0, stringsAsFactors = FALSE))
+      #for(i in seq_len(nPed - 1)) for(j in seq(i+1, nPed)) for(a in idsComp[[i]])
+      #  res = rbind(res, data.frame(id1 = a, id2 = idsComp[[j]], kappa0 = 1, kappa1 = 0, kappa2 = 0))
+      between = lapply(seq_len(nPed - 1), \(i)
+        lapply(seq.int(i + 1, nPed), \(j) {
+          n1 = length(idsComp[[i]])
+          n2 = length(idsComp[[j]])
+          data.frame(id1 = rep(idsComp[[i]], each = n2),
+                     id2 = rep(idsComp[[j]], times = n1),
+                     kappa0 = 1, kappa1 = 0, kappa2 = 0)
+      }))
+      kapComp = c(kapComp, unlist(between, recursive = FALSE))
     }
+
+    if(length(kapComp))
+      res = do.call(rbind, kapComp)
+    else
+      res = list2DF(list(id1 = character(), id2 = character(),
+                         kappa0 = numeric(), kappa1 = numeric(), kappa2 = numeric()))
 
     # Simplify output for a single pair
     if(simplify && length(ids) == 2)
-      res = as.numeric(res[1, 3:5])
+      res = if(nrow(res)) as.numeric(res[1, 3:5]) else numeric()
 
     return(res)
   }
