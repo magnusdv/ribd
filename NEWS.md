@@ -1,3 +1,21 @@
+# ribd 1.7.2
+
+## New features
+
+* Allow custom relationship in ibdTriangle().
+* New internal functions `inbreedingContributions()` and `ancestralKinship()`.
+* More efficient `.comb2()`.
+* Better input checks in `gKinship()`.
+
+## Bug fixes
+
+* Fixed row alignment in `coeffTable()` when combining coefficient types.
+* Fixed edge cases in `kappaIBD()` for pedigree lists.
+* Fixed self-pair handling in `twoLocusKinship()`.
+* Fixed handling of unrelated individuals in `twoLocusIdentity()`.
+* Fixed axis-label placement and sizing in plotly IBD triangles.
+
+
 # ribd 1.7.1
 
 ## New features
