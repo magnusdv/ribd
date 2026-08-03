@@ -111,6 +111,11 @@ coeffTable = function(x, ids = labels(x), coeff = c("f", "phi", "deg", "kappa", 
   idmat = .idPairs(ids, self = self, as = "character", returnList = FALSE)
   res = data.frame(id1 = idmat[,1], id2 = idmat[,2])
 
+  # Key for merging results: unique pair identifier
+  pairKey = function(d)
+    paste(pmin(d$id1, d$id2), pmax(d$id1, d$id2), sep = "::")
+  resKey = pairKey(res)
+
   if("f" %in% coeff) {
     inb = inbreeding(x, ids = ids, Xchrom = Xchrom)
     res = cbind(res, f1 = inb[res$id1], f2 = inb[res$id2])
@@ -133,19 +138,19 @@ coeffTable = function(x, ids = labels(x), coeff = c("f", "phi", "deg", "kappa", 
   if("kappa" %in% coeff) {
     kappa = kappaIBD(x, ids = ids, simplify = FALSE, inbredAction = 0, Xchrom = Xchrom)
     names(kappa)[3:5] = paste0("k", 0:2) # abbreviate prefix from "kappa" to "k"
-    res = merge(res, kappa, by = 1:2, all.x = TRUE)
+    res = cbind(res, kappa[match(resKey, pairKey(kappa)), -(1:2), drop = FALSE])
   }
 
   if("identity" %in% coeff) {
     delta = identityCoefs(x, ids = ids, detailed = FALSE, simplify = FALSE, self = self,
                           Xchrom = Xchrom, verbose = FALSE)
-    res = cbind(res, delta[, -(1:2)])
+    res = cbind(res, delta[match(resKey, pairKey(delta)), -(1:2), drop = FALSE])
   }
 
   if("detailed" %in% coeff) {
     delta = identityCoefs(x, ids = ids, detailed = TRUE, simplify = FALSE, self = self,
                           Xchrom = Xchrom, verbose = FALSE)
-    res = cbind(res, delta[, -(1:2)])
+    res = cbind(res, delta[match(resKey, pairKey(delta)), -(1:2), drop = FALSE])
   }
 
   if(Xchrom)
