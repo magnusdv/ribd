@@ -2,10 +2,9 @@
 
 ## New features
 
-* Allow custom relationship in `ibdTriangle()`.
-* New internal functions `inbreedingContributions()` and `ancestralKinship()`.
-* More efficient `.comb2()`.
+* Allow custom relationships in `ibdTriangle()`.
 * Better input checks in `gKinship()`.
+* Experimental functions (unexported for now) `ancestralKinship()` and `inbreedingContributions()`.
 
 ## Bug fixes
 
