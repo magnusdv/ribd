@@ -343,8 +343,10 @@ ibdTrianglePlotly = function(relationships = c("UN", "PO", "MZ", "S", "H,U,G", "
 #'   * A matrix of data frame, whose column names must include either `k0` and
 #'   `k2`, `kappa0` and `kappa2`, or `ibd0` and `ibd2`.
 #'
-#'   * A list (and not a data frame), in which case an attempt is made to bind
-#'   the elements row-wise.
+#'   * A list (and not a data frame). If the list contains an element named
+#'   `perSimulation` (e.g., output from `ibdsim2::realisedKappa()`), that
+#'   element is extracted. Otherwise, an attempt is made to bind the elements
+#'   row-wise.
 #'
 #' @param plotType Either "base" (default), "ggplot2" or "plotly". Abbreviations
 #'   are allowed.
@@ -471,8 +473,29 @@ showInTriangle = function(kappa, plotType = c("base", "ggplot2", "plotly"),
   }
   else if(is.matrix(kappa))
     kappa = as.data.frame(kappa)
-  else if(is.list(kappa) && !is.data.frame(kappa))
-    kappa = do.call(rbind, kappa)
+  else if(is.list(kappa) && !is.data.frame(kappa)) {
+    if("perSimulation" %in% names(kappa)) {
+      kappa = kappa$perSimulation
+      if(!is.data.frame(kappa) && !is.matrix(kappa))
+        stop2("Wrong input format of `kappa$perSimulation`: ", class(kappa))
+      kappa = as.data.frame(kappa)
+    }
+    else {
+      kappa = lapply(kappa, function(el) {
+        if(is.null(el))
+          return(NULL)
+        if(is.vector(el) && !is.list(el)) {
+          if(is.null(names(el)))
+            stop2("Vector elements in list `kappa` must be named")
+          return(as.data.frame(as.list(el)))
+        }
+        if(is.matrix(el) || is.data.frame(el))
+          return(as.data.frame(el))
+        stop2("Wrong input format of list element in `kappa`: ", class(el))
+      })
+      kappa = do.call(rbind, kappa)
+    }
+  }
   else if(!is.data.frame(kappa))
     stop2("Wrong input format of `kappa`: ", class(kappa))
 

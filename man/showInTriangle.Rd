@@ -34,8 +34,10 @@ input types are:
 kappa2). In the latter case kappa1 is ignored.
 \item A matrix of data frame, whose column names must include either \code{k0} and
 \code{k2}, \code{kappa0} and \code{kappa2}, or \code{ibd0} and \code{ibd2}.
-\item A list (and not a data frame), in which case an attempt is made to bind
-the elements row-wise.
+\item A list (and not a data frame). If the list contains an element named
+\code{perSimulation} (e.g., output from \code{ibdsim2::realisedKappa()}), that
+element is extracted. Otherwise, an attempt is made to bind the elements
+row-wise.
 }}
 
 \item{plotType}{Either "base" (default), "ggplot2" or "plotly". Abbreviations
